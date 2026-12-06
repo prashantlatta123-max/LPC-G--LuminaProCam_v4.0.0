@@ -124,12 +124,11 @@ class GalleryActivity : AppCompatActivity() {
                 val h = exif.getAttribute(ExifInterface.TAG_IMAGE_LENGTH) ?: "?"
                 val iso = exif.getAttribute(ExifInterface.TAG_PHOTOGRAPHIC_SENSITIVITY) ?: "Auto"
                 val exp = exif.getAttribute(ExifInterface.TAG_EXPOSURE_TIME) ?: "Auto"
-                "Device: $model
-Resolution: ${w}x${h}
-ISO: $iso
-Shutter: $exp s"
+                "Device: $model\nResolution: ${w}x${h}\nISO: $iso\nShutter: $exp s"
             } ?: "No EXIF data"
-        } catch (_: Exception) { "EXIF unavailable" }
+        } catch (_: Exception) {
+            "EXIF unavailable"
+        }
 
         AlertDialog.Builder(this)
             .setTitle("EXIF Details")
@@ -198,14 +197,19 @@ Shutter: $exp s"
                             @Suppress("DEPRECATION")
                             MediaStore.Images.Media.getBitmap(contentResolver, uri)
                         }
-                    } catch (_: Exception) { null }
+                    } catch (_: Exception) {
+                        null
+                    }
                 }
                 if (holder.img.tag == uri && thumb != null) {
                     holder.img.setImageBitmap(thumb)
                 }
             }
             holder.img.setOnClickListener { onClick(uri) }
-            holder.img.setOnLongClickListener { onLongClick(uri); true }
+            holder.img.setOnLongClickListener {
+                onLongClick(uri)
+                true
+            }
         }
     }
 
